@@ -1,0 +1,63 @@
+package commy.example.page;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity implements Main {
+
+    EditText text;
+    Button submitbtn;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        text = findViewById(R.id.text);
+        submitbtn = findViewById(R.id.submitbtn);
+        submitbtn.setOnClickListener((View.OnClickListener) this);
+
+    }
+    @Override
+    public void onClick(View view){
+        Toast.makeText(this, text.getText().toString(), Toast.LENGTH_SHORT).show();
+    }
+}
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+  android:orientation="vertical"
+    tools:context=".MainActivity">
+
+    <EditText
+        android:id="@+id/text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Enter the username"
+        android:textSize="40dp"
+        android:textColor="@color/black"
+        android:layout_marginLeft="20dp"
+        android:layout_marginTop="30dp"
+        />
+    <Button
+        android:id="@+id/submitbtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Submit"
+        android:textSize="40dp"
+        android:backgroundTint="#FF9800"
+        android:layout_gravity="center"
+        android:layout_marginTop="30dp">
+    </Button>
+
+</LinearLayout>

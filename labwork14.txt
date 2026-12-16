@@ -1,0 +1,59 @@
+This XML file does not appear to have any style information associated with it. The document tree is shown below.
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" tools:context=".MainActivity">
+<ImageView android:id="@+id/img" android:layout_width="200sp" android:layout_height="200sp" android:src="@drawable/ic_launcher_background"/>
+<RadioGroup android:id="@+id/rg" android:layout_width="wrap_content" android:layout_height="wrap_content">
+<RadioButton android:id="@+id/rb1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="India"/>
+<RadioButton android:id="@+id/rb2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Russia"/>
+<RadioButton android:id="@+id/rb3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="japan"/>
+</RadioGroup>
+</LinearLayout>
+
+package com.manish.radiogroup;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
+
+import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class MainActivity extends AppCompatActivity {
+
+    RadioGroup rg;
+    RadioButton rb1,rb2,rb3;
+    ImageView img;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        rg = findViewById(R.id.rg);
+        rb1 = findViewById(R.id.rb1);
+        rb2 = findViewById(R.id.rb2);
+        rb3 = findViewById(R.id.rb3);
+
+        img = findViewById(R.id.img);
+
+        rg.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(@NonNull RadioGroup group, int checkedId) {
+                if (rb1.isChecked()){
+                    img.setImageResource(R.drawable.india);
+                }
+                else if (rb2.isChecked()){
+                    img.setImageResource(R.drawable.russia);
+                }
+                else if (rb3.isChecked()){
+                    img.setImageResource(R.drawable.japan);
+                }
+            }
+        });
+    }
+}
