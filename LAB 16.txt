@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+MAIN ACTIVITY XML
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_gravity="center"
+    tools:context=".MainActivity">
+
+    <AutoCompleteTextView
+        android:id="@+id/autoComplete_tv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:hint="name of Country"
+        />
+    <MultiAutoCompleteTextView
+        android:id="@+id/multi_autoComplete_tv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:hint="name of Countries"
+        />
+</LinearLayout>
+
+MAIN ACTIVITY JAVAA
+
+
+package com.marwadi.myapplication;
+
+import android.os.Bundle;
+import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
+import android.widget.MultiAutoCompleteTextView;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class MainActivity extends AppCompatActivity {
+
+AutoCompleteTextView atv;
+MultiAutoCompleteTextView mtv;
+ArrayAdapter arrayAdapter;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        String country[] = {"india", "Australia","Fiji","USA"};
+        atv = findViewById(R.id.autoComplete_tv);
+        mtv = findViewById(R.id.multi_autoComplete_tv);
+
+        arrayAdapter = new ArrayAdapter(
+                MainActivity.this,
+                android.R.layout.simple_list_item_1,
+                country
+        );
+
+        atv.setThreshold(2);
+        atv.setAdapter(arrayAdapter);
+
+
+        mtv.setThreshold(2);
+        mtv.setTokenizer(new CommaTokenizer());
+        mtv.setAdapter(arrayAdapter);
+
+
+    }
+}
